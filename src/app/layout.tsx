@@ -45,11 +45,10 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "http://localhost:3000"
-  ),
+  metadataBase: new URL("https://pushpanjali-kumari.vercel.app"),
+  alternates: {
+    canonical: "https://pushpanjali-kumari.vercel.app",
+  },
   title: "Pushpanjali Kumari | Assistant Professor of Hindi",
   description:
     "Academic portfolio of Pushpanjali Kumari (पुष्पांजलि कुमारी), Assistant Professor in the Department of Hindi at Shaheed Smarak Government PG College, Tigaon, Faridabad, Haryana, and Ph.D. Scholar at the University of Delhi researching Contemporary Hindi Poetry and Vinod Kumar Shukla.",
@@ -83,12 +82,46 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Pushpanjali Kumari",
+    alternateName: "पुष्पांजलि कुमारी",
+    honorificPrefix: "Ms.",
+    jobTitle: "Assistant Professor, Department of Hindi",
+    worksFor: {
+      "@type": "CollegeOrUniversity",
+      name: "Shaheed Smarak Government PG College, Tigaon, Faridabad, Haryana",
+    },
+    alumniOf: [
+      { "@type": "CollegeOrUniversity", name: "University of Delhi" },
+      { "@type": "CollegeOrUniversity", name: "Jawaharlal Nehru University" },
+      { "@type": "CollegeOrUniversity", name: "Banaras Hindu University" },
+    ],
+    knowsAbout: [
+      "Contemporary Hindi Poetry",
+      "Vinod Kumar Shukla",
+      "Modern Hindi Poetry",
+      "Women's Discourse",
+      "Hindi Literature",
+    ],
+    knowsLanguage: ["Hindi", "English", "Bhojpuri", "Bengali"],
+    email: "mailto:iampushpanjali1404@gmail.com",
+    url: "https://pushpanjali-kumari.vercel.app",
+    image: "https://pushpanjali-kumari.vercel.app/images/hero-jnu.webp",
+    sameAs: ["https://www.linkedin.com/in/pushpanjali-singh-06a415182"],
+  };
+
   return (
     <html
       lang="hi"
       className={`${rozhaOne.variable} ${notoSerifDevanagari.variable} ${notoSansDevanagari.variable} ${cormorantGaramond.variable} ${plusJakartaSans.variable} scroll-smooth`}
     >
       <body className="antialiased selection:bg-[#6B1D2F]/20 selection:text-[#6B1D2F]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {children}
       </body>
     </html>

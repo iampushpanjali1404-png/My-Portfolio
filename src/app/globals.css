@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #faf6f0;
+  --ivory-deep: #f2e9dc;
+  --paper: #fffdf9;
+  --maroon: #6b1d2f;
+  --maroon-dark: #4f1422;
+  --maroon-soft: rgba(107, 29, 47, 0.08);
+  --gold: #c4963e;
+  --gold-bright: #d8ae58;
+  --gold-soft: rgba(196, 150, 62, 0.16);
+  --ink: #1f1a17;
+  --ink-muted: #5c5048;
+  --line: rgba(107, 29, 47, 0.14);
+}
+
+html,
+body {
+  background-color: var(--ivory);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* Subtle handmade-paper grain atmosphere */
+.paper-bg {
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(ellipse 80% 55% at 75% 12%, rgba(196, 150, 62, 0.12), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 15% 40%, rgba(107, 29, 47, 0.05), transparent 65%),
+    radial-gradient(rgba(107, 29, 47, 0.03) 0.7px, transparent 0.7px);
+  background-size: auto, auto, 18px 18px;
+}
+
+.font-display-hi {
+  font-family: var(--font-rozha), var(--font-serif-hi), Georgia, serif;
+}
+
+.font-serif-lit {
+  font-family: var(--font-serif-hi), var(--font-serif-en), Georgia, serif;
+}
+
+.font-serif-en-display {
+  font-family: var(--font-serif-en), var(--font-serif-hi), Georgia, serif;
+}
+
+.font-body-lit {
+  font-family: var(--font-sans-hi), var(--font-sans-en), system-ui, sans-serif;
+}
+
+/* Ornate literary divider */
+.ornament-line {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ornament-line::before,
+.ornament-line::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, rgba(196, 150, 62, 0.55), transparent);
+}
+
+/* 3D card depth helpers */
+.perspective-stage {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.translate-z-sm {
+  transform: translateZ(16px);
+}
+
+.translate-z-md {
+  transform: translateZ(28px);
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .cv-printable-sheet,
+  .cv-printable-sheet * {
+    visibility: visible !important;
+  }
+  .cv-modal-backdrop {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .cv-printable-sheet {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Subtle heirloom shimmer on gold seals */
+@keyframes goldGlow {
+  0%, 100% {
+    box-shadow: 0 12px 32px rgba(107, 29, 47, 0.14), 0 0 0 1px rgba(196, 150, 62, 0.35);
+  }
+  50% {
+    box-shadow: 0 18px 40px rgba(196, 150, 62, 0.24), 0 0 0 1px rgba(196, 150, 62, 0.65);
+  }
+}
+
+.heirloom-glow {
+  animation: goldGlow 5s ease-in-out infinite;
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f3ece1;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(107, 29, 47, 0.32);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(107, 29, 47, 0.52);
+}

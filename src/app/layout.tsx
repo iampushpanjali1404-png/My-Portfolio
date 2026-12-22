@@ -46,6 +46,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pushpanjali-kumari.vercel.app"),
+  applicationName: "Pushpanjali Kumari",
   alternates: {
     canonical: "https://pushpanjali-kumari.vercel.app",
   },
@@ -82,34 +83,46 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const personJsonLd = {
+  const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Pushpanjali Kumari",
-    alternateName: "पुष्पांजलि कुमारी",
-    honorificPrefix: "Ms.",
-    jobTitle: "Assistant Professor, Department of Hindi",
-    worksFor: {
-      "@type": "CollegeOrUniversity",
-      name: "Shaheed Smarak Government PG College, Tigaon, Faridabad, Haryana",
-    },
-    alumniOf: [
-      { "@type": "CollegeOrUniversity", name: "University of Delhi" },
-      { "@type": "CollegeOrUniversity", name: "Jawaharlal Nehru University" },
-      { "@type": "CollegeOrUniversity", name: "Banaras Hindu University" },
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://pushpanjali-kumari.vercel.app/#website",
+        name: "Pushpanjali Kumari",
+        alternateName: ["पुष्पांजलि कुमारी", "Pushpanjali Kumari Hindi Portfolio"],
+        url: "https://pushpanjali-kumari.vercel.app/",
+      },
+      {
+        "@type": "Person",
+        "@id": "https://pushpanjali-kumari.vercel.app/#person",
+        name: "Pushpanjali Kumari",
+        alternateName: "पुष्पांजलि कुमारी",
+        honorificPrefix: "Ms.",
+        jobTitle: "Assistant Professor, Department of Hindi",
+        worksFor: {
+          "@type": "CollegeOrUniversity",
+          name: "Shaheed Smarak Government PG College, Tigaon, Faridabad, Haryana",
+        },
+        alumniOf: [
+          { "@type": "CollegeOrUniversity", name: "University of Delhi" },
+          { "@type": "CollegeOrUniversity", name: "Jawaharlal Nehru University" },
+          { "@type": "CollegeOrUniversity", name: "Banaras Hindu University" },
+        ],
+        knowsAbout: [
+          "Contemporary Hindi Poetry",
+          "Vinod Kumar Shukla",
+          "Modern Hindi Poetry",
+          "Women's Discourse",
+          "Hindi Literature",
+        ],
+        knowsLanguage: ["Hindi", "English", "Bhojpuri", "Bengali"],
+        email: "mailto:iampushpanjali1404@gmail.com",
+        url: "https://pushpanjali-kumari.vercel.app/",
+        image: "https://pushpanjali-kumari.vercel.app/images/seminar-portrait.webp",
+        sameAs: ["https://www.linkedin.com/in/pushpanjali-singh-06a415182"],
+      },
     ],
-    knowsAbout: [
-      "Contemporary Hindi Poetry",
-      "Vinod Kumar Shukla",
-      "Modern Hindi Poetry",
-      "Women's Discourse",
-      "Hindi Literature",
-    ],
-    knowsLanguage: ["Hindi", "English", "Bhojpuri", "Bengali"],
-    email: "mailto:iampushpanjali1404@gmail.com",
-    url: "https://pushpanjali-kumari.vercel.app",
-    image: "https://pushpanjali-kumari.vercel.app/images/hero-jnu.webp",
-    sameAs: ["https://www.linkedin.com/in/pushpanjali-singh-06a415182"],
   };
 
   return (
@@ -120,7 +133,7 @@ export default function RootLayout({
       <body className="antialiased selection:bg-[#6B1D2F]/20 selection:text-[#6B1D2F]">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         {children}
       </body>

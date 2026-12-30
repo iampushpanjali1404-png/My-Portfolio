@@ -173,7 +173,7 @@ export default function HeroSection({ lang, onOpenCv }: HeroSectionProps) {
               <div className="relative rounded-[1.5rem] overflow-hidden border border-[#6B1D2F]/18 aspect-[3/4] bg-[#EFE6D8]">
                 <img
                   src={PROFILE.heroImage}
-                  alt={PROFILE.name[lang]}
+                  alt="Pushpanjali Kumari (पुष्पांजलि कुमारी) — Assistant Professor of Hindi, JNU Convention Centre"
                   className="w-full h-full object-cover object-[center_32%] transition-transform duration-700"
                 />
                 <div

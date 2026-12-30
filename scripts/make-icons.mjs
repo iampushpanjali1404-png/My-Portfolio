@@ -29,18 +29,21 @@ function pngToIco(pngBuffer, size = 48) {
 async function run() {
   // 960x1280 source -> square portrait centered on her face & saree neckline
   const squareExtract = { left: 170, top: 65, width: 620, height: 620 };
+  const PUBLIC_DIR = path.join(ROOT, "public");
 
-  await sharp(SRC)
-    .extract(squareExtract)
-    .resize(192, 192, { fit: "cover" })
-    .png({ quality: 92 })
-    .toFile(path.join(APP_DIR, "icon.png"));
-
-  await sharp(SRC)
-    .extract(squareExtract)
-    .resize(180, 180, { fit: "cover" })
-    .png({ quality: 92 })
-    .toFile(path.join(APP_DIR, "apple-icon.png"));
+  for (const [size, dest] of [
+    [192, path.join(APP_DIR, "icon.png")],
+    [180, path.join(APP_DIR, "apple-icon.png")],
+    [48, path.join(PUBLIC_DIR, "favicon-48x48.png")],
+    [96, path.join(PUBLIC_DIR, "favicon-96x96.png")],
+    [192, path.join(PUBLIC_DIR, "favicon-192x192.png")],
+  ]) {
+    await sharp(SRC)
+      .extract(squareExtract)
+      .resize(size, size, { fit: "cover" })
+      .png({ quality: 92 })
+      .toFile(dest);
+  }
 
   const png48 = await sharp(SRC)
     .extract(squareExtract)
@@ -48,9 +51,11 @@ async function run() {
     .png({ quality: 95 })
     .toBuffer();
 
-  fs.writeFileSync(path.join(APP_DIR, "favicon.ico"), pngToIco(png48, 48));
+  const ico = pngToIco(png48, 48);
+  fs.writeFileSync(path.join(APP_DIR, "favicon.ico"), ico);
+  fs.writeFileSync(path.join(PUBLIC_DIR, "favicon.ico"), ico);
 
-  console.log("✓ Generated src/app/icon.png (192x192), apple-icon.png (180x180), favicon.ico (48x48)");
+  console.log("✓ Generated icon.png, apple-icon.png, favicon.ico, and static /favicon-{48,96,192}.png");
 }
 
 run().catch((err) => {

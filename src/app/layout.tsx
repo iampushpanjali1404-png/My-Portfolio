@@ -68,13 +68,23 @@ export const metadata: Metadata = {
     "HPSC",
     "UGC NET JRF",
   ],
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicon-192x192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
+    siteName: "Pushpanjali Kumari",
     title: "Pushpanjali Kumari — Assistant Professor of Hindi",
     description:
       "आधुनिक साहित्य | Contemporary Hindi Poetry, Vinod Kumar Shukla, Women's Discourse, and my academic journey across BHU, JNU, DU & Government College, Tigaon.",
     type: "website",
     locale: "en_IN",
-    images: [{ url: "/images/hero-jnu.webp", width: 1080, height: 1440 }],
+    images: [{ url: "/images/seminar-portrait.webp", width: 960, height: 1280 }],
   },
 };
 
@@ -92,6 +102,17 @@ export default function RootLayout({
         name: "Pushpanjali Kumari",
         alternateName: ["पुष्पांजलि कुमारी", "Pushpanjali Kumari Hindi Portfolio"],
         url: "https://pushpanjali-kumari.vercel.app/",
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://pushpanjali-kumari.vercel.app/#profilepage",
+        url: "https://pushpanjali-kumari.vercel.app/",
+        name: "Pushpanjali Kumari | Assistant Professor of Hindi",
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: "https://pushpanjali-kumari.vercel.app/images/seminar-portrait.webp",
+        },
+        mainEntity: { "@id": "https://pushpanjali-kumari.vercel.app/#person" },
       },
       {
         "@type": "Person",

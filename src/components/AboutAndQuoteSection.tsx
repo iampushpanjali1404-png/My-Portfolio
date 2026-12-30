@@ -44,7 +44,7 @@ export default function AboutAndQuoteSection({ lang }: AboutAndQuoteSectionProps
                 <div className="rounded-[1.2rem] overflow-hidden aspect-[3/4]">
                   <img
                     src={PROFILE.studyImage}
-                    alt={lang === "hi" ? "अध्ययन कक्ष में पुष्पांजलि कुमारी" : "Ms. Pushpanjali Kumari in her study"}
+                    alt="Pushpanjali Kumari (पुष्पांजलि कुमारी) — Assistant Professor of Hindi in her study"
                     className="w-full h-full object-cover object-[center_20%]"
                   />
                 </div>
@@ -58,7 +58,7 @@ export default function AboutAndQuoteSection({ lang }: AboutAndQuoteSectionProps
                 <div className="rounded-[0.95rem] overflow-hidden aspect-[3/4]">
                   <img
                     src={PROFILE.seminarImage}
-                    alt={lang === "hi" ? "साहित्यिक कार्यक्रम में पुष्पांजलि कुमारी" : "Ms. Pushpanjali Kumari at a literary event"}
+                    alt="Pushpanjali Kumari (पुष्पांजलि कुमारी) — Assistant Professor of Hindi portrait"
                     className="w-full h-full object-cover object-[center_16%]"
                   />
                 </div>
